@@ -1,0 +1,31 @@
+---
+/** Defines every coat and the hanger once. Other components draw them with <use>. */
+import { coats, hanger } from '../lib/coats';
+---
+
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <g id="empty" class="gold"><path d={hanger.arms} /><path d={hanger.hook} /></g>
+    <g id="hanger" class="gold"><path d={hanger.neck} /><path d={hanger.hook} /></g>
+    {
+      coats.map((c) => (
+        <g id={`coat-${c.name}`}>
+          <path class="cloth" d={c.body} />
+          <use href="#hanger" />
+          <path class="ink" d={c.ink} />
+          <g class="gold">
+            {c.gold && <path d={c.gold} />}
+            {c.buttons.map(([cx, cy, r]) => <circle cx={cx} cy={cy} r={r} />)}
+          </g>
+        </g>
+      ))
+    }
+  </defs>
+</svg>
+
+<style is:global>
+  .defs { position: absolute; }
+  .ink { fill: var(--ink-line, var(--burgundy)); }
+  .gold { fill: var(--gold); }
+  .cloth { fill: var(--cloth, var(--paper)); }
+</style>

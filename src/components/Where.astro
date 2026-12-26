@@ -1,0 +1,68 @@
+---
+import Rail from './Rail.astro';
+
+/** One rail, one winter: full, then thinning, then the last coat. */
+const stops = [
+  {
+    title: 'Collected',
+    text: 'It starts with a coat someone is ready to pass on. Each one goes on the rail with the others.',
+    items: ['pea', 'trench', 'puffer', 'swing', 'duffle'],
+  },
+  {
+    title: 'Handed out',
+    text: 'Through the winter, we hand coats to our neighbors experiencing homelessness, primarily on the streets in Downtown Denver.',
+    items: ['parka', 'empty', 'wrap'],
+  },
+  {
+    title: 'Winter’s end',
+    text: 'Any coats still on the rail are donated to Denver Rescue Mission and homeless shelters in the area.',
+    items: ['empty', 'pea', 'empty'],
+  },
+];
+---
+
+<section id="where" aria-labelledby="where-title">
+  <div class="wrap">
+    <h2 id="where-title">Where the coats go</h2>
+    <ol>
+      {
+        stops.map((s, i) => (
+          <li>
+            <Rail class={`stop stop-${i + 1}`} items={s.items} />
+            <div class="about">
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  section { overflow-x: clip; padding-block: var(--section) 0; }
+  ol {
+    --u: clamp(0.5px, 0.05vw, 0.8px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 5rem);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  li :global(.stop) { justify-content: flex-start; height: calc(382 * var(--u)); margin-bottom: 1.75rem; }
+  li :global(.stop-1) { --gap: -78; padding-left: calc(39 * var(--u)); }
+  li :global(.stop-2) { --gap: 4; }
+  li :global(.stop-3) { --gap: 2; }
+  li p { max-width: 25em; margin-top: 0.75rem; }
+
+  @media (max-width: 56rem) {
+    ol { --u: 0.62px; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+    li :global(.stop) { height: auto; }
+  }
+  /* Tablets: coats on the left, words on the right. */
+  @media (min-width: 40rem) and (max-width: 56rem) {
+    li { display: grid; grid-template-columns: 26.5rem minmax(0, 1fr); gap: 1.5rem; align-items: center; }
+    li :global(.stop) { margin-bottom: 0; }
+    .about { padding-top: 2.5rem; }
+  }
+</style>

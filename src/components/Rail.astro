@@ -1,0 +1,91 @@
+---
+/**
+ * Things hanging from a rail. Each entry is a coat's name, or "empty" for a
+ * bare hanger. Purely decorative, so it is hidden from assistive technology.
+ */
+import { coats, hanger } from '../lib/coats';
+
+interface Props {
+  items: string[];
+  class?: string;
+}
+const { items, class: className } = Astro.props;
+const TOP = 14; // room above the rail for the hook
+
+const hung = items.map((name, i) => {
+  const { half, height } = name === 'empty' ? hanger : coats.find((c) => c.name === name)!;
+  return {
+    href: name === 'empty' ? '#empty' : `#coat-${name}`,
+    half,
+    height: height + TOP,
+    // A few degrees of leftover swing each, never the same twice in a row.
+    swing: `${[2.6, -2, 3.2, -2.8, 1.8, -3.4, 2.2, -1.8, 3][i % 9]}deg`,
+    delay: `${(i * 70) % 500}ms`,
+  };
+});
+---
+
+<div class:list={['rail', className]} aria-hidden="true">
+  {
+    hung.map((h) => (
+      <div class="hung" style={`--half:${h.half};--height:${h.height};--swing:${h.swing};--delay:${h.delay}`}>
+        <svg viewBox={`${-h.half} ${-TOP} ${h.half * 2} ${h.height}`} focusable="false">
+          <use href={h.href} />
+        </svg>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  /* --u is the size of one drawing unit. Each section sets its own. */
+  .rail {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .rail::before {
+    content: '';
+    position: absolute;
+    top: calc(14 * var(--u) - var(--rail) / 2);
+    left: -100vw;
+    width: 300vw;
+    z-index: -1; /* sections isolate, so this stays above their background */
+    height: var(--rail);
+    background: var(--gold);
+  }
+  .hung {
+    position: relative;
+    flex: none;
+    width: calc(var(--half) * 2 * var(--u));
+    height: calc(var(--height) * var(--u));
+    margin-inline: calc(var(--gap, 0) * var(--u) / 2);
+    transform-origin: 50% calc(14 * var(--u));
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform-origin: 50% calc(14 * var(--u));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hung { animation: settle 2.6s cubic-bezier(0.37, 0, 0.4, 1) var(--delay) backwards; }
+    /* A hover nudges the coat, and the easing itself does the swaying. */
+    svg {
+      transition: transform 1.5s
+        linear(0, 0.42 9%, 1.12 20%, 1.36 27%, 1.2 36%, 0.86 47%, 0.8 53%, 0.93 64%, 1.06 73%, 1.03 82%, 0.98 91%, 1);
+    }
+    .hung:hover svg { transform: rotate(1.6deg); }
+    .hung:nth-child(even):hover svg { transform: rotate(-1.6deg); }
+  }
+  @keyframes settle {
+    0% { transform: rotate(var(--swing)); }
+    28% { transform: rotate(calc(var(--swing) * -0.6)); }
+    52% { transform: rotate(calc(var(--swing) * 0.32)); }
+    74% { transform: rotate(calc(var(--swing) * -0.14)); }
+    100% { transform: rotate(0deg); }
+  }
+</style>

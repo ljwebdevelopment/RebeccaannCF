@@ -1,0 +1,50 @@
+---
+import { site } from '../config';
+
+const { address, phone } = site;
+---
+
+<footer class="lining">
+  <div class="wrap foot">
+    <p class="name">{site.name}</p>
+    <address>
+      {address.street}<br />{address.city}, {address.region}
+      <span>Please call before you visit.</span>
+    </address>
+    <ul>
+      <li><a href={phone.href}>{phone.display}</a></li>
+      <li><a href={site.donateUrl}>Donate on GoFundMe</a></li>
+    </ul>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/#letter">Emily’s letter</a></li>
+        <li><a href="/#where">Where coats go</a></li>
+        <li><a href="/#help">How to help</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--burgundy-dark); font-size: 1rem; }
+  .foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) repeat(3, auto);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    padding-block: clamp(2.75rem, 5vw, 4rem);
+  }
+  .name { font: 400 1.5rem/1.2 var(--display); color: var(--paper); }
+  address { font-style: normal; }
+  address span { display: block; margin-top: 0.25rem; }
+  footer li a { display: inline-block; padding-block: 0.3rem; }
+  footer ul { margin-top: -0.3rem; }
+
+  @media (max-width: 56rem) {
+    .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .name { grid-column: 1 / -1; }
+  }
+  @media (max-width: 30rem) {
+    .foot { grid-template-columns: minmax(0, 1fr); }
+    li a { padding-block: 0.6rem; }
+  }
+</style>

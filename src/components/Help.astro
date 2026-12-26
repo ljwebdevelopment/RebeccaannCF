@@ -1,0 +1,54 @@
+---
+import { site } from '../config';
+---
+
+<section id="help" class="wrap" aria-labelledby="help-title">
+  <h2 id="help-title">Two ways to&nbsp;help</h2>
+  <div class="ways">
+    <div class="way">
+      <h3 class="first">Donate</h3>
+      <p>The quickest way to help. Donations go through our GoFundMe page.</p>
+      <a class="button big" href={site.donateUrl}>Donate on GoFundMe</a>
+    </div>
+    <div class="way" id="give-a-coat">
+      <h3>Give a coat</h3>
+      <p>Please call first. We’ll arrange with you when and how to hand it over.</p>
+      <a class="phone" href={site.phone.href}><span class="call">Call</span> {site.phone.display}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  section { padding-block: var(--section); }
+  .ways {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .way { display: flex; flex-direction: column; align-items: flex-start; }
+  .way + .way { padding-left: clamp(2rem, 6vw, 6.5rem); border-left: 1px solid var(--gold); }
+  .way:first-child { padding-right: clamp(2rem, 6vw, 6.5rem); }
+  .way p { max-width: 26em; margin: 0.875rem 0 2rem; font-size: 1.1875rem; }
+  .first { font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.75rem); line-height: 1; letter-spacing: -0.02em; }
+  .way .button, .phone { margin-top: auto; }
+  .big { min-height: 4.25rem; padding-inline: 2.5rem; font-size: 1.25rem; }
+  .phone {
+    font: 400 clamp(2rem, 1.4rem + 1.6vw, 2.875rem)/1 var(--display);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 0.16em;
+  }
+  .phone:hover { text-decoration-color: currentColor; }
+  .call { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+
+  @media (max-width: 30rem) {
+    .big { width: 100%; }
+  }
+  @media (max-width: 56rem) {
+    .ways { grid-template-columns: minmax(0, 1fr); }
+    .way:first-child { padding: 0 0 2.75rem; }
+    .way + .way { padding: 2.75rem 0 0; border: 0; border-top: 1px solid var(--gold); }
+  }
+</style>

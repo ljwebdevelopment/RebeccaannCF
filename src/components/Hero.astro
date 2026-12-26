@@ -1,0 +1,55 @@
+---
+import { site } from '../config';
+import Rail from './Rail.astro';
+
+const closet = ['puffer', 'wrap', 'pea', 'swing', 'child', 'trench', 'puffer', 'parka', 'duffle', 'pea'];
+---
+
+<section class="hero">
+  <Rail class="closet" items={closet} />
+  <div class="words wrap">
+    <h1>Everyone leaves with a&nbsp;coat.</h1>
+    <div class="ask">
+      <p>
+        We collect coats and hand them to people experiencing homelessness, primarily on the streets in
+        Downtown Denver.
+      </p>
+      <div class="actions">
+        <a class="button" href={site.donateUrl}>Donate</a>
+        <a class="button quiet" href="#give-a-coat">Give a coat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    --u: clamp(0.66px, min(0.076vw, 0.118svh), 1.5px);
+    --gap: -14;
+    overflow-x: clip;
+    padding-block: clamp(0.75rem, 1.6vw, 1.75rem) var(--section);
+  }
+  .words {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 1.5rem clamp(2rem, 4vw, 5rem);
+    margin-top: clamp(1.5rem, 3vw, 2.75rem);
+  }
+  h1 {
+    font-size: clamp(2.875rem, 1.35rem + 5.6vw, 6.625rem);
+    line-height: 0.96;
+    letter-spacing: -0.028em;
+  }
+  .ask p { max-width: 30em; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem); line-height: 1.5; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 1.75rem; }
+
+  @media (max-width: 56rem) {
+    .words { grid-template-columns: minmax(0, 1fr); }
+    .actions { margin-top: 1.5rem; }
+  }
+  @media (max-width: 30rem) {
+    .actions { gap: 0.75rem; }
+    .actions .button { flex: 1; padding-inline: 1rem; }
+  }
+</style>

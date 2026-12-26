@@ -1,0 +1,31 @@
+---
+import CoatDefs from '../components/CoatDefs.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Rail from '../components/Rail.astro';
+import Base from '../layouts/Base.astro';
+import { site } from '../config';
+---
+
+<Base title={`Page not found | ${site.name}`} noindex>
+  <a class="skip" href="#main">Skip to main content</a>
+  <CoatDefs />
+  <Header />
+  <main id="main" tabindex="-1">
+    <div class="hang"><Rail items={['empty']} /></div>
+    <div class="wrap">
+      <h1>There’s nothing on this hanger.</h1>
+      <p>The page you’re looking for isn’t here.</p>
+      <a class="button" href="/">Go to the home page</a>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  main { overflow-x: clip; padding-block: 1.5rem var(--section); }
+  .hang { --u: clamp(1.2px, 0.14vw, 2px); }
+  .wrap { margin-top: 3rem; text-align: center; }
+  h1 { font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.5rem); line-height: 1.02; letter-spacing: -0.02em; }
+  p { margin: 1.25rem 0 2rem; font-size: 1.1875rem; }
+</style>

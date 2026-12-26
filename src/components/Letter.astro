@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-full.png';
+import signature from '../assets/signature.png';
+import { site } from '../config';
+import Rail from './Rail.astro';
+---
+
+<section id="letter" class="lining" aria-labelledby="letter-title">
+  <div class="spread wrap">
+    <div class="aside">
+      <Rail class="hers" items={['child']} />
+      <h2 id="letter-title">A letter from Rebecca&nbsp;Ann’s <span class="keep">great-granddaughter</span></h2>
+    </div>
+
+    <article class="sheet">
+      <Image class="letterhead" src={logo} alt={site.name} width={280} densities={[1, 2, 3]} quality={88} />
+
+      <p class="hello">Hello,</p>
+      <p>My name is Emily Demmon, founder of the Rebecca Ann Coat Foundation, and great-granddaughter of Rebecca Ann Miller. During her life, my grandma changed the lives of countless people through her generosity; from immediate relatives to complete strangers, she never stopped expanding our chosen family. Each year, her top priority was ensuring everyone had a coat.</p>
+      <p>I was one of those little girls who hated coats, but somehow I always had one on when I left her house. As you can imagine, the day she passed, I had built up almost an entire closet of coats, all from my Grammy. That day changed me. My grandma gave me not only her eyes and the color of her hair, but also the mission to continue her legacy.</p>
+      <p>Not many people have a grandma like mine, and there is no better way to continue her tradition and expand that chosen family than to provide coats to as many people as possible. Once collected, this nonprofit distributes coats to the homeless, primarily on the streets in Downtown Denver. Any coats not distributed at the end of the winter are donated to Denver Rescue Mission and homeless shelters in the area. Thank you so much for your support, and stay warm this winter!</p>
+      <p class="sincerely">Sincerely,</p>
+      <Image class="signature" src={signature} alt="Emily Demmon’s handwritten signature" width={320} densities={[1, 2, 3]} />
+      <p>Emily Demmon, Founder</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  section { overflow-x: clip; padding-block: var(--section); }
+  .spread {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+    gap: clamp(2.5rem, 5vw, 6rem);
+    align-items: start;
+  }
+  .aside { position: sticky; top: calc(var(--header) + 3rem); }
+  .aside :global(.hers) {
+    --u: clamp(0.8px, 0.085vw, 1.35px);
+    --cloth: var(--burgundy-deep);
+    --ink-line: #f1ddd0;
+    justify-content: flex-start;
+    margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+  }
+  h2 { font-size: clamp(2.125rem, 1.45rem + 1.75vw, 3.25rem); line-height: 1.08; }
+
+  .keep { white-space: nowrap; }
+
+  .sheet {
+    --focus: var(--burgundy);
+    position: relative;
+    padding: clamp(2.75rem, 6vw, 5.5rem) clamp(1.5rem, 7.5vw, 7.5rem) clamp(3rem, 7vw, 6.5rem);
+    background: var(--sheet);
+    color: var(--burgundy-dark);
+    font: 400 clamp(1.1875rem, 1.08rem + 0.5vw, 1.4375rem)/1.62 var(--text);
+    box-shadow: 0 1px 2px rgb(20 0 0 / 0.4), 0 28px 60px -24px rgb(20 0 0 / 0.65);
+  }
+  .letterhead { width: clamp(11rem, 20vw, 16rem); margin: 0 auto clamp(2.5rem, 5vw, 4.5rem); }
+  .sheet p + p { margin-top: 1.25em; }
+  .hello { font-family: var(--display); font-size: 1.7em; line-height: 1.2; color: var(--burgundy); }
+  .sincerely { margin-top: 2em; }
+  .signature { width: min(20rem, 88%); margin: 1.1rem 0 0.9rem -0.4rem; }
+
+  @media (max-width: 56rem) {
+    .spread { grid-template-columns: minmax(0, 1fr); }
+    .aside { position: static; }
+    .sheet { margin-inline: calc(var(--gutter) * -0.4); }
+  }
+</style>

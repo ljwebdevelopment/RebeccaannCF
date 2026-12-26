@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '../assets/emblem.png';
+import { site } from '../config';
+---
+
+<header>
+  <div class="bar wrap">
+    <a class="brand" href="/">
+      <Image src={emblem} alt="" width={50} densities={[1, 2, 3]} quality={90} loading="eager" />
+      <span class="name"><span>Rebecca Ann</span> <span class="rest">Coat Foundation</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="/#letter">Emily’s letter</a>
+      <a href="/#where">Where coats go</a>
+      <a href="/#help">How to help</a>
+    </nav>
+    <a class="button" href={site.donateUrl}>Donate</a>
+  </div>
+</header>
+
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--paper);
+  }
+  .bar { display: flex; align-items: center; min-height: var(--header); gap: 1rem clamp(1.25rem, 2.6vw, 2.5rem); }
+  .brand { display: flex; align-items: center; gap: 0.75rem; margin-right: auto; text-decoration: none; }
+  .brand img { width: 3.125rem; flex: none; }
+  .name {
+    font: 400 1.375rem/1.1 var(--display);
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+  nav { display: flex; gap: clamp(1.25rem, 2.6vw, 2.5rem); }
+  nav a { padding-block: 0.75rem; text-decoration: none; font-weight: 500; font-size: 1rem; }
+  nav a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; }
+  .button { min-height: 2.875rem; padding: 0.5rem 1.375rem; }
+
+  @media (max-width: 56rem) {
+    nav { display: none; }
+  }
+  @media (max-width: 30rem) {
+    .name > span { display: block; }
+    .name { font-size: 1.1875rem; }
+    .brand { gap: 0.625rem; }
+  }
+</style>
